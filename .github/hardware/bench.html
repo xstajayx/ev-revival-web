@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Revival Local · Spare board tests</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px;color:#edf6fa;background:#071824;font:16px/1.55 system-ui}
+section{background:#102937;padding:20px;margin:18px 0;border-radius:14px}h1,h2{line-height:1.2;margin:8px 0}
+h2{font-size:1.22rem}strong,small{color:#74e6dd}aside{border-left:4px solid #ffc476;padding-left:16px;color:#ffdcac}
+label{display:block;margin:12px 0}button,select,input{font:inherit;max-width:100%;border-radius:7px;padding:9px}
+button{background:#65e1d6;color:#08222b;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+output,code{display:block;overflow-wrap:anywhere;margin:10px 0}code{font-size:13px}input[type=checkbox]{accent-color:#65e1d6}
+a{color:#74e6dd}summary{cursor:pointer}
+</style>
+<small>EV REVIVAL LOCAL · PR 42 · 17 NOVEMBER 2026</small>
+<h1>Spare board tests</h1>
+<aside>Test firmware only. Disconnect all other serial devices. Use a spare board on an isolated network with no live charger. Each installation erases the board.</aside>
+<section>
+<h2>1. Choose one build</h2>
+<label>Run in order<br><select id="choice"><option value="">Choose a build</option></select></label>
+<code id="digest"></code>
+<label><input type="checkbox" id="board"> This is a spare ESP32-2432S028, 4 MB, ILI9341_2 and XPT2046.</label>
+<label><input type="checkbox" id="erase"> I have backed up anything needed and agree to a full erase.</label>
+<esp-web-install-button id="installer"><button disabled id="flash" slot="activate">Connect and install</button>
+<span slot="unsupported">Open in desktop Chrome or Edge with Web Serial.</span></esp-web-install-button>
+<output id="progress" aria-live="polite">Checking the local installer…</output>
+<p>Choose the spare board’s port and confirm installation. Keep USB connected until complete. Close the installer dialog before changing builds.</p>
+</section>
+<section>
+<h2>2. Set up after each flash</h2>
+<p>Power cycle, calibrate and try all screen corners. Join a test 2.4 GHz router. Use the same network for this computer. In single-charger setup save this computer’s Wi-Fi IPv4 address as the charger IP and <strong>BENCH42</strong> as the CB-ID. Leave fleet mode off.</p>
+<p>Open the board’s dashboard at its displayed address in a separate tab. Use the board IP below. Allow local network access if asked.</p>
+</section>
+<section>
+<h2>3. Simulate a charger</h2>
+<label>Spare board IPv4 address<br><input id="ip" placeholder="192.168.1.50" autocomplete="off"></label>
+<button id="connect">Connect simulator</button> <button id="stop" disabled>Disconnect</button>
+<output id="events" aria-live="polite">Disconnected</output>
+<p>Expect boot accepted, Available and a heartbeat. Disconnect and reconnect. Power cycle the board, check the saved settings and reconnect again before changing builds.</p>
+</section>
+<p><a href="CHECKLIST.txt">Test checklist</a> · <a href="MATERIALS.txt">Licences and relinking</a></p>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const builds=/*BUILDS*/null;
+const select=get('choice'),flash=get('flash'),board=get('board'),erase=get('erase'),installer=get('installer');
+const statusText=s=>get('progress').textContent=s;
+const local=location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname);
+const supported=local && isSecureContext && !!navigator.serial;
+let active,ready=false;
+for(const item of builds)select.add(new Option(item.label,item.id));
+function update(){
+ flash.disabled=!(supported && ready && active && board.checked && erase.checked);
+ statusText(!supported?'Use the extracted file in desktop Chrome or Edge.':!ready?'Loading USB support…':flash.disabled?'Select a build and confirm both statements.':'Ready for '+active.label);
+}
+function manifest(b){
+ return {name:'Spare board · '+b.label,version:b.id,builds:[{chipFamily:'ESP32',parts:[{path:b.id+'.bin',offset:0}]}],new_install_prompt_erase:false,new_install_improv_wait_time:0};
+}
+select.onchange=()=>{
+ board.checked=erase.checked=false;
+ active=builds.find(b=>b.id===select.value);
+ get('digest').textContent=active?'Factory SHA-256 '+active.hash:'';
+ installer.manifest=active?URL.createObjectURL(new Blob([JSON.stringify(manifest(active))],{type:'application/json'})):'';
+ update();
+};
+board.onchange=erase.onchange=update;
+installer.addEventListener('click',e=>{if(flash.disabled){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.evRevivalPolicy=Object.freeze({
+ async prepare(loader,m,fullErase){
+  const item=active;
+  if(!item || flash.disabled || !fullErase || !board.checked || !erase.checked ||
+     JSON.stringify(m)!==JSON.stringify(manifest(item)))throw Error('Reconfirm the selected build and full erase.');
+  if(loader.chip.CHIP_NAME!=='ESP32'||await loader.getFlashSize()!==4096)throw Error('Requires ESP32 with 4 MB flash.');
+  const data=Uint8Array.from(atob(item.bytes),c=>c.charCodeAt(0));
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(data.length!==item.size||hash!==item.hash||item!==active||flash.disabled||!board.checked||!erase.checked)throw Error('Image or consent check failed.');
+  return [data.buffer];
+ },
+ status(s){
+  const busy=['initializing','preparing','erasing','writing'].includes(s.state);
+  select.disabled=board.disabled=erase.disabled=busy;
+  statusText((active?.label||'')+' · '+(s.state==='writing'?Math.round(s.details.percentage)+'%':s.state==='finished'?'Complete. Close the dialog and power cycle.':s.message||s.state));
+ }
+});
+customElements.whenDefined('esp-web-install-button').then(()=>{ready=true;update()});
+update();
+</script>
+<script type="module">/*VENDOR*/</script>
+<script>
+let socket;
+get('stop').onclick=()=>socket?.close();
+get('connect').onclick=()=>{
+ const ip=get('ip').value.trim(),log=get('events');
+ if(!local||!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||ip.split('.').some(o=>Number(o)>255||String(+o)!==o)||! /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip)){
+  log.textContent='Enter a private LAN IPv4 address for the board.';return;
+ }
+ log.textContent='Connecting…';
+ let ws;
+ try{ws=new WebSocket('ws://'+ip+':9000/ocpp/BENCH42','ocpp1.6')}catch{log.textContent='Browser blocked the connection. See CHECKLIST.txt.';return}
+ socket=ws;
+ get('connect').disabled=true;get('stop').disabled=false;
+ let seq=0,timer,beat=0;
+ const pending=new Map();
+ const send=(action,body)=>{const id='bench-'+(++seq);pending.set(id,action);ws.send(JSON.stringify([2,id,action,body]))};
+ const heartbeat=()=>send('Heartbeat',{});
+ const report=()=>send('StatusNotification',{connectorId:1,errorCode:'NoError',status:'Available'});
+ ws.onopen=()=>{log.textContent='Connected. Waiting for boot acceptance…';send('BootNotification',{chargePointVendor:'Local test',chargePointModel:'Bench42'})};
+ ws.onmessage=e=>{
+  let msg;try{msg=JSON.parse(e.data)}catch{return}
+  if(!Array.isArray(msg))return;
+  const [type,id,body]=msg;
+  if(type===2){ws.send(JSON.stringify([4,id,'NotSupported','Bench simulator',{}]));return}
+  const action=pending.get(id);if(!action)return;
+  pending.delete(id);
+  if(type!==3){log.textContent=action+' failed';return}
+  if(action==='BootNotification'){
+   if(body?.status!=='Accepted'){log.textContent='Boot rejected';return}
+   log.textContent='Boot accepted';report();
+  }else if(action==='StatusNotification'){
+   log.textContent+=' · Available acknowledged';heartbeat();timer=setInterval(heartbeat,15000);
+  }else if(action==='Heartbeat' && body?.currentTime){
+   log.textContent='Boot accepted · Available acknowledged · Heartbeats '+(++beat);
+  }
+ };
+ ws.onclose=()=>{clearInterval(timer);get('connect').disabled=false;get('stop').disabled=true;log.textContent+=' · Disconnected'};
+};
+</script>
+</html>
