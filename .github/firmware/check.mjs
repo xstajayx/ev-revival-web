@@ -21,19 +21,20 @@ const pinned=new Set(approved.flatMap(r=>r.parts.map(p=>p.path)));
 for(const filename of fs.readdirSync('ev-revival-local/firmware')) {
  if(filename.endsWith('.bin'))assert(pinned.has('firmware/'+filename),'Unapproved firmware file: '+filename);
 }
-const kit = 'EV-Revival-Local-2026-11-17-compliance.zip';
-const kitDigest = 'af976ce62d669e78d1454575a34bbf63d67a06a9ca0ad672525fe746ff31e064';
+execFileSync('python3', ['.github/firmware/compliance.py'], {stdio:'inherit'});
+const packages = approved.map(r => 'EV-Revival-Local-' + r.version + '-compliance.zip');
+const kit = packages[0];
 for (const name of fs.readdirSync('ev-revival-local/downloads', {recursive:true})) {
   if (/\.(zip|bin|part\d+|elf|map|o|cpp|ino)$/i.test(name)) {
-    assert.equal(name, kit, 'Only the reviewed object-based compliance kit may be published');
+    assert(packages.includes(name), 'Only the reviewed object-based compliance kit may be published');
   }
 }
 const previous=process.env.FIRMWARE_BASE_REF;
 if(previous && !/^0+$/.test(previous)){
- const changed=execFileSync('git',['diff','--name-status',previous,'--','ev-revival-local/firmware'],{encoding:'utf8'});
+ const changed=execFileSync('git',['diff','--name-status',previous,'--','ev-revival-local/firmware','ev-revival-local/downloads'],{encoding:'utf8'});
  for(const line of changed.trim().split('\n').filter(Boolean)) {
   const [status,file]=line.split('\t');
-  if(file.endsWith('.bin'))assert(status==='A','Published firmware must never be replaced or deleted: '+line);
+  if(file.endsWith('.bin') || file.endsWith('.zip'))assert(status==='A','Published firmware and kits must never be replaced or deleted: '+line);
  }
 }
 
@@ -55,15 +56,5 @@ for (const [file, pattern] of [
     if (/^https?:/.test(link)) continue;
     const target = file.slice(0, file.lastIndexOf('/') + 1) + link;
     assert(fs.statSync(target).size > 0, 'Empty notice: ' + target);
-  }
-}
-assert.equal(createHash('sha256').update(fs.readFileSync(downloads + kit)).digest('hex'), kitDigest);
-assert.equal(fs.readFileSync(downloads + 'SHA256SUMS.txt', 'utf8').trim(),
-  kitDigest + '  ' + kit + '\n' + fs.readFileSync('ev-revival-local/firmware/SHA256SUMS.txt','utf8').trim());
-execFileSync('unzip', ['-tq', downloads + kit]);
-for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.md', ...fs.readdirSync(downloads+'licenses',
-  {recursive:true}).map(name=>'licenses/'+name)]) {
-  if (fs.statSync(downloads+file).isFile()) {
-    assert.deepEqual(execFileSync('unzip',['-p',downloads+kit,'downloads/'+file]),fs.readFileSync(downloads+file));
   }
 }

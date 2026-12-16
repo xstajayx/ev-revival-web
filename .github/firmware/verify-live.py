@@ -10,6 +10,7 @@ page = Path('ev-revival-local.html')
 targets = {page, root/'install.js', root/'integrity.mjs', root/'manifest.json',
            root/'vendor/esp-web-tools.js', root/'licences.js', *root.glob('firmware/*.bin')}
 targets.update(map(Path, re.findall(r'href="(ev-revival-local/(?:downloads|vendor)/[^"]+)"', page.read_text())))
+targets.update((root/'downloads').glob('*-compliance.zip'))
 assert all(p in targets for p in (root/'downloads').rglob('*') if p.is_file())
 
 def check(path):

@@ -54,3 +54,32 @@ Browser regression: `node .github/firmware/browser.test.cjs` requires Playwright
 ## PR #34 customer-flow simplification
 
 The public page has one fresh-install action; there is no mode or version dropdown. The selected release remains pinned in code, not user-supplied. Recovery uses that same verified fresh-install path after following the collapsed Need help? instructions; it cannot bypass either confirmation. Settings-preserving updates remain blocked in policy and are not offered. A presentation-only status callback relays existing ESP Web Tools states to the page; callback failure cannot bypass verification or interrupt the security gate. Version/date remain visible and SHA-256/copy are inside help. No binaries, approved pins or manifest changed. Hardware tests remain outstanding.
+
+## Bundle corresponding materials for each new release
+
+Keep the existing release pins, firmware, evidence and ZIPs. Put the new
+approved version first in both catalogs and update the active manifest.
+Update the public notices for its exact dependencies. From the private
+build prepare an external folder containing only the reviewed public files
+in the layout of the existing kit. Include the stripped Xtensa application
+objects in objects/, corresponding core/, source/lib/, source/platformio.ini,
+esp32-libs/, relink.py, setup.sh, esptool source archive and README.md with
+the exact firmware version and SHA-256. Do not use a whole project, private
+application source, credentials, debugging output or a previous kit as inputs.
+
+From the repository root run
+
+    python3 .github/firmware/compliance.py --stage /path/to/curated-public-inputs
+    node .github/firmware/check.mjs
+
+The packager adds the current notices and vendor terms, generates the ZIP,
+internal and download checksums, firmware/package pins and installer links.
+Review those changes with the release. The site build copies all versioned
+packages in downloads/. CI and Pages check the pair before publication.
+Missing or mismatched materials stop publication. The build cannot infer
+library modifications or reconstruct application objects from a factory BIN.
+Review the exact inputs privately before committing. No physical test of
+experimental builds is required by this process.
+
+The manual Verify published Local downloads workflow compares the live
+files to the selected public revision. Run against the deployed revision.
