@@ -30,3 +30,24 @@ if(previous && !/^0+$/.test(previous)){
   if(file.endsWith('.bin'))assert(status==='A','Published firmware must never be replaced or deleted: '+line);
  }
 }
+
+// Check what a recipient can reach, including links inside the notice files.
+const downloads = 'ev-revival-local/downloads/';
+const page = fs.readFileSync('ev-revival-local.html', 'utf8');
+for (const file of ['LICENSE', 'LGPL-OFFER.txt', 'THIRD-PARTY-NOTICES.md',
+  'licenses/Arduino-ESP32-LICENSE.md', 'licenses/arduinoWebSockets-LGPL-2.1.txt',
+  'licenses/ArduinoJson.txt', 'licenses/TFT_eSPI.txt', 'licenses/XPT2046_Touchscreen.txt',
+  'licenses/libb64.txt', 'licenses/esp32-sdk/INDEX.md']) {
+  assert(page.includes('href="' + downloads + file + '"'), 'Missing installer link: ' + file);
+}
+for (const [file, pattern] of [
+  ['ev-revival-local.html', /href="(ev-revival-local\/(?:downloads|vendor)\/[^"]+)"/g],
+  [downloads + 'THIRD-PARTY-NOTICES.md', /\]\(([^)]+)\)/g],
+  [downloads + 'licenses/esp32-sdk/INDEX.md', /\]\(([^)]+)\)/g],
+]) {
+  for (const [, link] of fs.readFileSync(file, 'utf8').matchAll(pattern)) {
+    if (/^https?:/.test(link)) continue;
+    const target = file.slice(0, file.lastIndexOf('/') + 1) + link;
+    assert(fs.readFileSync(target, 'utf8').trim(), 'Empty notice: ' + target);
+  }
+}
