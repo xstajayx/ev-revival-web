@@ -83,3 +83,21 @@ experimental builds is required by this process.
 
 The manual Verify published Local downloads workflow compares the live
 files to the selected public revision. Run against the deployed revision.
+
+### Publication safeguards
+
+The packager uses the SHA-256 pinned 2026-11-17 kit as the reviewed
+inventory for this hardware and dependency set. It checks every member
+including library sources, SDK archives, tools, build flags and licence
+texts. Release-specific README metadata must identify the version, factory
+SHA-256 and embedded ELF SHA-256. All three application objects must be
+debug-stripped Xtensa relocatables. A changed toolchain, dependency,
+configuration, licence set or object layout needs a separately reviewed
+profile before packaging. Keep the historical profile intact.
+
+Run staging outside the public repository before committing anything.
+The packager and Pages checks reject unlisted files, symlinks and common
+secret and local-path patterns. A pattern check cannot detect every secret
+or prove object provenance. Use matching public inputs from the private
+build. Do not commit the staging directory. GitHub checks cannot retract
+files already pushed to a public branch.
