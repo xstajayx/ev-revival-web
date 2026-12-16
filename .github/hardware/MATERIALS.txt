@@ -1,0 +1,28 @@
+EV Revival Local 2026-11-17 / PR 42 • bench variants, 16 December 2026
+
+The enclosed compliance ZIP includes the LGPL 2.1 texts, corresponding
+Arduino-ESP32 and arduinoWebSockets source, third-party credits, application
+objects, SDK inputs, build scripts and README. See downloads/LICENSE and
+downloads/THIRD-PARTY-NOTICES.md inside it. Vendor notices cover ESP Web Tools.
+The application licence allows modification for your own use and reverse
+engineering to debug those modifications. All third-party rights remain.
+The compiler and Python dependencies require network access during setup.
+
+Use a separate clean extraction for each test. Follow README.md for setup.
+A is the unmodified Linux relink. For B or C use the corresponding enclosed
+modified file instead of the file at that path inside the extracted kit.
+Run .venv/bin/python relink.py from the kit root. The probe's volatile write
+is the only functional edit in each variant. Modification notices in the
+enclosed sources document the changes. Use nm -C on build/firmware.elf to
+check probe_FrameworkArduino (B) or probe_WebSockets (C).
+B changes core/cores/esp32/main.cpp, the Arduino framework entry point.
+C changes source/lib/WebSockets/src/WebSockets.cpp, clientDisconnect.
+Neither file is the proprietary application source.
+
+START.html includes the complete test images. Each combines the enclosed
+factory-prefix.bin (first 65536 bytes of the approved factory release,
+including bootloader and partition data) with that build's application.
+On Linux the equivalent command is
+  cat factory-prefix.bin build/firmware.bin > bench-factory.bin
+Build metadata can change hashes. Only the bundled, pinned images can be
+used with this test installer. It is independent of the live installer.

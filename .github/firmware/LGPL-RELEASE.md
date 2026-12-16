@@ -38,8 +38,8 @@ to debug those modifications. Third-party rights remain separate.
   were found by nm -S. Size differences remain in readSerial, VFSImpl::open,
   TFT_eSPI::drawChar, IPAddress::fromString6 and _spiFrequencyToClockDivWithSource.
   The Linux application image was 1,636,400 bytes versus 1,636,624 originally.
-  Exact equivalence remains unverified. Compare like-for-like application
-  segments, not the factory prefix, before relying on a replacement build.
+  See the [instruction and segment comparison](../hardware/README.md)
+  for the 224-byte difference. No missing material is indicated.
 * Separate volatile writes were inserted into WebSockets::clientDisconnect
   and Arduino app_main with the other library restored. Each corresponding
   probe was present alone in the linked ELF. All three ESP32 application
@@ -52,7 +52,11 @@ to debug those modifications. Third-party rights remain separate.
 | WebSockets only | 15c22bd827fc83fc9de983f3569bd1aa4269a66db4e5d4aeb0576c74f5c9244c |
 | Arduino only | 7a60d497170275ce229eb9f3bac5253b09b658539ccf4470b7dede0b1e62eec1 |
 
-## Open review items
+## Release checks and historical review
+
+The [isolated installer and checklist](../hardware/README.md) cover
+the voluntary hardware tests. They are separate from the obligation
+to provide equivalent access to corresponding relinking materials.
 
 1. Verify on an isolated compatible board with a backup. Check boot, screen,
    touch, Wi-Fi setup, local dashboard, simulated OCPP connection, reconnect

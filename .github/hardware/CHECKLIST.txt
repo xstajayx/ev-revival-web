@@ -1,0 +1,59 @@
+EV REVIVAL LOCAL / PR 42                     Spare board bench record
+Test date __________   Board __________   Browser __________
+
+Extract the whole ZIP. Open START.html in desktop Chrome or Edge.
+If local files are restricted, run this in the extracted folder:
+  python -m http.server 8420 --bind 127.0.0.1
+Open http://127.0.0.1:8420/START.html and stop the server with Ctrl+C after use.
+On Windows you can replace python with py. No cloud login or hosting required.
+
+Use only a spare ESP32-2432S028 with ESP32, 4 MB, ILI9341_2 and XPT2046.
+Disconnect production hardware and other serial devices. Use USB data and
+power only. Use a test LAN with peer access, no real charger and no vehicle.
+Every installation erases everything. Save anything needed beforehand.
+Do not enter real service credentials. Never use these builds on a live site.
+
+Run A baseline, B Arduino-ESP32 only, then C arduinoWebSockets only.
+Record PASS, FAIL or SKIP for each cell. Repeat steps 1–8 for every build.
+Do not flash between steps 6 and 7. Keep this record free of Wi-Fi keys and PINs.
+
+                                                    A      B      C
+1  Flash and boot                                  ____   ____   ____
+   Select build and tick both boxes. Choose the spare board's USB port.
+   Confirm installation. If it cannot connect, close serial monitors,
+   hold BOOT, tap RESET, release BOOT when connecting and retry.
+   Wait for completion. Close the dialog, unplug and reconnect USB.
+   Expect the calibration/setup screen without a reboot loop.
+2  Touch and display                               ____   ____   ____
+   Calibrate. Check all corners, text, menus and back buttons.
+   Watch for garbled glyphs, misaligned touches or a frozen screen.
+3  Wi-Fi                                           ____   ____   ____
+   Join the same isolated 2.4 GHz router as the computer, with LAN
+   clients allowed to communicate. Record the board's displayed LAN IP.
+4  Dashboard                                       ____   ____   ____
+   Open the board's local dashboard in a second tab. Verify first load,
+   refresh and navigation. Save a harmless display or device preference.
+5  OCPP 1.6 JSON                                   ____   ____   ____
+   In single-charger mode use Charger setup. Set charger IP to the
+   COMPUTER's Wi-Fi IPv4 address (ipconfig on Windows) and CB-ID BENCH42.
+   In START.html enter the BOARD's IP. Connect simulator. Allow local
+   network access. Expect boot acceptance, Available and two heartbeats
+   within 30 seconds. Check Events and the dashboard agree.
+   If refused check both IPs, CB-ID, peer isolation, VPN and existing peers.
+6  Reconnection                                    ____   ____   ____
+   Click Disconnect, check offline state, then reconnect. Verify a fresh
+   boot acceptance and heartbeats. Drop and restore the test Wi-Fi and
+   confirm the board rejoins. Recheck DHCP addresses before reconnecting.
+7  Persistence                                     ____   ____   ____
+   Disconnect simulator, unplug USB for 10 s, reconnect. Expect normal boot,
+   calibration retained, Wi-Fi rejoined and saved settings and CB-ID intact.
+   Refresh dashboard. Reconnect simulator and confirm a fresh heartbeat.
+8  Stability and finish                            ____   ____   ____
+   Observe two minutes of updates. No resets or hangs. Disconnect simulator.
+   Record any failure, build letter, step, expected and actual behaviour.
+   After testing clear the test settings via Factory reset, erase all,
+   then leave the spare disconnected and labelled TEST ONLY.
+
+The probes are internal volatile writes. They produce no visible banner.
+A simulator pass covers basic messaging only. It does not qualify live
+charging, transaction handling, electrical safety or every firmware path.
