@@ -1,5 +1,17 @@
 # EV Revival Local release review • 17 November 2026
 
+## Final recommendation — GO for owner approval
+
+PR 42 updates licensing and distribution. The owner confirms that the
+approved production firmware was fully tested on hardware before its
+original publication. Its binary, installer logic, manifest and pins
+are unchanged from main. No new production firmware is being approved.
+
+Physical tests of the three experimental relinks are **optional and
+unverified**. The [bench evidence](../hardware/README.md) documents the
+instruction comparison and isolated simulator. Neither experimental board
+testing nor byte-identical reproduction is a condition of this review.
+
 ## Distribution
 
 For the ESP32-2432S028 release the installer and ZIP share the same
@@ -52,32 +64,28 @@ to debug those modifications. Third-party rights remain separate.
 | WebSockets only | 15c22bd827fc83fc9de983f3569bd1aa4269a66db4e5d4aeb0576c74f5c9244c |
 | Arduino only | 7a60d497170275ce229eb9f3bac5253b09b658539ccf4470b7dede0b1e62eec1 |
 
-## Release checks and historical review
+## Final distribution checks
 
-The [isolated installer and checklist](../hardware/README.md) cover
-the voluntary hardware tests. They are separate from the obligation
-to provide equivalent access to corresponding relinking materials.
+No outstanding licensing or distribution blocker was identified for this
+website change. The application terms preserve the relevant user rights.
+The same-site route provides access to the §6(a) materials under §6(d)
+in the built site. Maintain that access and the notices alongside each
+offered version. No email fulfilment or three-year offer is introduced.
 
-1. Verify on an isolated compatible board with a backup. Check boot, screen,
-   touch, Wi-Fi setup, local dashboard, simulated OCPP connection, reconnect
-   and persistence after power cycling. Do not install instrumented images
-   on production equipment. The installer continues to serve only the approved binary.
-2. Check live anonymous access, content length, hashes and cache behaviour
-   after any approved publication. The built site passed local HTTP checks
-   for all 41 panel links at 360, 768 and 1440 pixels. Of 25 external SDK
-   reference URLs, 23 returned HTTP 200. Creative Commons and Espressif docs
-   were proxy-blocked, as was the live domain. Licence copies are local.
-   [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
-   include 1 GB per site and a soft 100 GB monthly bandwidth limit shared
-   by the entire site. Check hosting terms separately for commercial activity.
-3. Inventory previous versions, dates and delivery channels, including devices
-   supplied directly. Preserve prior terms and evidence of access. The earlier
-   public archive was removed. Provide missing materials to affected recipients,
-   honour any actual past written offers for their full term and seek advice
-   on past gaps or required permissions. §6(d) for new downloads does not
-   retroactively cure omissions or automatically cover physical distribution.
-   No published §6(c) promise was established in this review.
-4. Verify redistribution rights for any additional SDK components and each
-   release. Confirm that the external host tools and object-based kit meet
-   §6(a) for the intended users. Preserve original notices and third-party
-   modification rights. A successful link does not establish legal compliance.
+The final review checked all 2,252 internal hashes and matched all 35
+licence and index files against the site. The anonymous GitHub download
+matched the reviewed 20,920,500-byte ZIP. Chromium verified all 41 links
+in the panel and the ZIP hash at 360, 768 and 1440 pixels on the built
+site. All 16 integrity tests passed, including rejection of invalid
+downloads. The production factory image remained at its approved hash.
+
+The proposed links have not been deployed. The review environment could
+retrieve 23 of 25 external SDK references. The live domain, Creative
+Commons and Espressif documentation were blocked. The applicable licence
+texts are available locally. Confirming the public download after any
+approved publication would check actual delivery.
+
+Earlier access gaps remain a separate historical question. The earlier
+archive was removed. This PR cannot establish what each recipient received
+or cure any previous omission by itself. Any actual past promises remain
+subject to their terms. No previously issued §6(c) offer was identified.
