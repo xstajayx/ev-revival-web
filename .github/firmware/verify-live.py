@@ -20,13 +20,25 @@ def check(path):
         data = response.read()
     if data != path.read_bytes():
         raise ValueError(f'Content mismatch for {path}')
-    print('PASS',path,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+    if path.suffix in ('.zip','.bin'):
+        print(f'::notice::{path} {len(data)} bytes SHA256 {hashlib.sha256(data).hexdigest()}')
 
 with concurrent.futures.ThreadPoolExecutor(5) as pool:
     tasks = [pool.submit(check, p) for p in sorted(targets)]
-with urlopen('https://evrevival.jworldcreations.com/',timeout=30) as response:
-    assert response.status == 200 and response.read(1024)
-    print('Cloud app public entry HTTP',response.status)
-for task in tasks:
-    task.result()
-print('Verified',len(targets),'live files')
+failures = {}
+for path, task in zip(sorted(targets),tasks):
+    error = task.exception()
+    if error:
+        failures.setdefault(str(error), []).append(path.name)
+for error, names in failures.items():
+    print(f"::error::{len(names)} failures including {names[:3]} {error}")
+print(f"::notice::{sum(not t.exception() for t in tasks)} of {len(tasks)} live files matched")
+try:
+    with urlopen('https://evrevival.jworldcreations.com/',timeout=30) as response:
+        assert response.status == 200 and response.read(1024)
+        print('::notice::Cloud app public entry HTTP',response.status)
+except Exception as error:
+    print('::error::Cloud entry',error)
+    raise
+if failures:
+    raise SystemExit(1)

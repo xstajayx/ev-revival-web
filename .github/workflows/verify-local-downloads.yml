@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [codex/versioned-compliance]
-    paths: [.github/workflows/verify-local-downloads.yml]
+    paths: [.github/workflows/verify-local-downloads.yml, .github/firmware/verify-live.py]
 permissions:
   contents: read
 jobs:
