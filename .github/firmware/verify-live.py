@@ -3,15 +3,21 @@ import concurrent.futures
 import hashlib
 from pathlib import Path
 import re
+import subprocess
+import tempfile
 from urllib.request import urlopen
 
+# Compare the generated licence pages against the same build used for Pages.
+output = tempfile.TemporaryDirectory()
+subprocess.run(['node', 'tools/build-public.mjs', output.name], check=True)
 root = Path('ev-revival-local')
 page = Path('ev-revival-local.html')
 targets = {page, root/'install.js', root/'integrity.mjs', root/'manifest.json',
            root/'vendor/esp-web-tools.js', root/'licences.js', *root.glob('firmware/*.bin')}
 targets.update(map(Path, re.findall(r'href="(ev-revival-local/(?:downloads|vendor)/[^"]+)"', page.read_text())))
 targets.update((root/'downloads').glob('*-compliance.zip'))
-assert all(p in targets for p in (root/'downloads').rglob('*') if p.is_file())
+assert all(f.relative_to(output.name) in targets
+           for f in (Path(output.name)/root/'downloads').rglob('*') if f.is_file())
 
 def check(path):
     url = 'https://ev.jworldcreations.com/' + path.as_posix()
@@ -19,7 +25,7 @@ def check(path):
         if response.status != 200 or response.url != url:
             raise ValueError(f'Unexpected response for {path}')
         data = response.read()
-    if data != path.read_bytes():
+    if data != (Path(output.name)/path).read_bytes():
         raise ValueError(f'Content mismatch for {path}')
     if path.suffix in ('.zip','.bin'):
         print(f'::notice::{path} {len(data)} bytes SHA256 {hashlib.sha256(data).hexdigest()}')
