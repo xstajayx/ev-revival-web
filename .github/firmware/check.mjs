@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { licencePages } from '../../tools/licence-pages.mjs';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -41,7 +42,8 @@ if(previous && !/^0+$/.test(previous)){
 // Check what a recipient can reach, including links inside the notice files.
 const downloads = 'ev-revival-local/downloads/';
 const page = fs.readFileSync('ev-revival-local.html', 'utf8');
-for (const file of ['LICENSE', kit, 'SHA256SUMS.txt', 'THIRD-PARTY-NOTICES.md',
+const generated = licencePages(downloads);
+for (const file of [...generated.keys(), 'LICENSE', kit, 'SHA256SUMS.txt', 'THIRD-PARTY-NOTICES.md',
   'licenses/Arduino-ESP32-LICENSE.md', 'licenses/arduinoWebSockets-LGPL-2.1.txt',
   'licenses/ArduinoJson.txt', 'licenses/TFT_eSPI.txt', 'licenses/XPT2046_Touchscreen.txt',
   'licenses/libb64.txt', 'licenses/esp32-sdk/INDEX.md']) {
@@ -55,6 +57,7 @@ for (const [file, pattern] of [
   for (const [, link] of fs.readFileSync(file, 'utf8').matchAll(pattern)) {
     if (/^https?:/.test(link)) continue;
     const target = file.slice(0, file.lastIndexOf('/') + 1) + link;
+    if (target.startsWith(downloads) && generated.has(target.slice(downloads.length))) continue;
     assert(fs.statSync(target).size > 0, 'Empty notice: ' + target);
   }
 }

@@ -1,3 +1,4 @@
+import { buildLicencePages } from './licence-pages.mjs';
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
@@ -28,3 +29,5 @@ const disclosure = approved
   : "";
 const page = join(output, "business-information.html");
 writeFileSync(page, readFileSync(page, "utf8").replace("<!-- operator-disclosure -->", () => disclosure));
+
+buildLicencePages(join(output, 'ev-revival-local', 'downloads'));
