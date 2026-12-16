@@ -21,7 +21,13 @@ const pinned=new Set(approved.flatMap(r=>r.parts.map(p=>p.path)));
 for(const filename of fs.readdirSync('ev-revival-local/firmware')) {
  if(filename.endsWith('.bin'))assert(pinned.has('firmware/'+filename),'Unapproved firmware file: '+filename);
 }
-for(const filename of fs.readdirSync('ev-revival-local/downloads'))assert(!/\.(zip|bin|part\d+)$/i.test(filename),'Public release archive is forbidden');
+const kit = 'EV-Revival-Local-2026-11-17-compliance.zip';
+const kitDigest = 'af976ce62d669e78d1454575a34bbf63d67a06a9ca0ad672525fe746ff31e064';
+for (const name of fs.readdirSync('ev-revival-local/downloads', {recursive:true})) {
+  if (/\.(zip|bin|part\d+|elf|map|o|cpp|ino)$/i.test(name)) {
+    assert.equal(name, kit, 'Only the reviewed object-based compliance kit may be published');
+  }
+}
 const previous=process.env.FIRMWARE_BASE_REF;
 if(previous && !/^0+$/.test(previous)){
  const changed=execFileSync('git',['diff','--name-status',previous,'--','ev-revival-local/firmware'],{encoding:'utf8'});
@@ -34,7 +40,7 @@ if(previous && !/^0+$/.test(previous)){
 // Check what a recipient can reach, including links inside the notice files.
 const downloads = 'ev-revival-local/downloads/';
 const page = fs.readFileSync('ev-revival-local.html', 'utf8');
-for (const file of ['LICENSE', 'LGPL-OFFER.txt', 'THIRD-PARTY-NOTICES.md',
+for (const file of ['LICENSE', kit, 'SHA256SUMS.txt', 'THIRD-PARTY-NOTICES.md',
   'licenses/Arduino-ESP32-LICENSE.md', 'licenses/arduinoWebSockets-LGPL-2.1.txt',
   'licenses/ArduinoJson.txt', 'licenses/TFT_eSPI.txt', 'licenses/XPT2046_Touchscreen.txt',
   'licenses/libb64.txt', 'licenses/esp32-sdk/INDEX.md']) {
@@ -48,6 +54,16 @@ for (const [file, pattern] of [
   for (const [, link] of fs.readFileSync(file, 'utf8').matchAll(pattern)) {
     if (/^https?:/.test(link)) continue;
     const target = file.slice(0, file.lastIndexOf('/') + 1) + link;
-    assert(fs.readFileSync(target, 'utf8').trim(), 'Empty notice: ' + target);
+    assert(fs.statSync(target).size > 0, 'Empty notice: ' + target);
+  }
+}
+assert.equal(createHash('sha256').update(fs.readFileSync(downloads + kit)).digest('hex'), kitDigest);
+assert.equal(fs.readFileSync(downloads + 'SHA256SUMS.txt', 'utf8').trim(),
+  kitDigest + '  ' + kit + '\n' + fs.readFileSync('ev-revival-local/firmware/SHA256SUMS.txt','utf8').trim());
+execFileSync('unzip', ['-tq', downloads + kit]);
+for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.md', ...fs.readdirSync(downloads+'licenses',
+  {recursive:true}).map(name=>'licenses/'+name)]) {
+  if (fs.statSync(downloads+file).isFile()) {
+    assert.deepEqual(execFileSync('unzip',['-p',downloads+kit,'downloads/'+file]),fs.readFileSync(downloads+file));
   }
 }

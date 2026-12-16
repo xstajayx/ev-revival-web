@@ -48,6 +48,7 @@
         <h2 id="install-title">Install EV Revival Local</h2>
         <p>Connect your CYD to a computer with a USB data cable. Use <strong>Chrome or Edge</strong>, then follow the installation prompts.</p>
         <p class="local-meta muted" id="verified-release">Version 2026-11-17 · 17 November 2026</p>
+        <p class="local-meta">Arduino-ESP32 and arduinoWebSockets use LGPL 2.1. <a class="text-link" href="#software-licences">Software licences &amp; downloads</a></p>
         <label class="hardware-check"><input id="hardware-confirm" type="checkbox"><span>My board is an ESP32-2432S028 / ESP32-32E with 4 MB memory, an ILI9341_2 display and XPT2046 touch.</span></label>
         <label class="hardware-check"><input id="data-loss-confirm" type="checkbox"><span>I understand this is a fresh installation. It replaces existing software and may erase Wi-Fi details, RFID tags, schedules, PINs and charging history. I have saved anything I need.</span></label>
       </div>
@@ -101,49 +102,60 @@
         <p><strong>SHA-256</strong><code id="release-hash"></code></p>
         <button type="button" id="copy-release-hash" class="copy-btn">Copy SHA-256</button>
       </details>
-      <p class="local-links"><a href="ev-revival-local/downloads/LICENSE">Application licence</a><a href="ev-revival-local/downloads/THIRD-PARTY-NOTICES.md">Third-party notices</a></p>
-      <p>Firmware dated 17 November 2026 uses <a href="ev-revival-local/downloads/licenses/Arduino-ESP32-LICENSE.md">Arduino-ESP32</a> and <a href="ev-revival-local/downloads/licenses/arduinoWebSockets-LGPL-2.1.txt">arduinoWebSockets</a> under LGPL 2.1. See the <a href="ev-revival-local/downloads/LGPL-OFFER.txt">written offer for library source and relinking materials</a>.</p>
-      <details>
-        <summary>Firmware and installer licences</summary>
-        <ul>
-          <li><a href="ev-revival-local/downloads/licenses/ArduinoJson.txt">ArduinoJson</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/TFT_eSPI.txt">TFT_eSPI and Adafruit</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/XPT2046_Touchscreen.txt">XPT2046 Touchscreen</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/libb64.txt">libb64</a></li>
-          <li><a href="ev-revival-local/vendor/ESP-WEB-TOOLS-LICENSE">ESP Web Tools</a></li>
-          <li><a href="ev-revival-local/vendor/THIRD-PARTY-LICENSES.txt">Installer dependencies</a></li>
-        </ul>
-        <p><a href="ev-revival-local/downloads/licenses/esp32-sdk/INDEX.md">ESP32 SDK notices and upstream references</a></p>
-        <ul>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/CC0-1.0.txt">CC0-1.0</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/ESP-IDF-Apache-2.0.txt">ESP-IDF-Apache-2.0</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/FreeBSD-net80211-notice.txt">FreeBSD-net80211-notice</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/FreeRTOS-MIT.txt">FreeRTOS-MIT</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/GCC-COPYING.RUNTIME.txt">GCC-COPYING.RUNTIME</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/GCC-COPYING3.txt">GCC-COPYING3</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/IDF-Newlib-COPYING.txt">IDF-Newlib-COPYING</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/LittleFS-BSD.txt">LittleFS-BSD</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Mbed-TLS-LICENSE.txt">Mbed-TLS-LICENSE</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/TLSF-BSD.txt">TLSF-BSD</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Toolchain-Newlib-COPYING.txt">Toolchain-Newlib-COPYING</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Xtensa-Cadence-MIT.txt">Xtensa-Cadence-MIT</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Xtensa-Tensilica-MIT.txt">Xtensa-Tensilica-MIT</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/bluetooth-controller-Apache-2.0.txt">bluetooth-controller-Apache-2.0</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/cJSON-MIT.txt">cJSON-MIT</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/coex-Apache-2.0.txt">coex-Apache-2.0</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/esp-diagnostics-LICENSE.txt">esp-diagnostics-LICENSE</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/esp-littlefs-LICENSE.txt">esp-littlefs-LICENSE</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/fast-PBKDF2-notice.txt">fast-PBKDF2-notice</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/lwIP-BSD.txt">lwIP-BSD</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/lwIP-port-attribution.txt">lwIP-port-attribution</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/micro-ecc-BSD.txt">micro-ecc-BSD</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/network-provisioning-LICENSE.txt">network-provisioning-LICENSE</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/phy-Apache-2.0.txt">phy-Apache-2.0</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/protobuf-c-BSD.txt">protobuf-c-BSD</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/tinycrypt-BSD.txt">tinycrypt-BSD</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/wifi-Apache-2.0.txt">wifi-Apache-2.0</a></li>
-          <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/wpa-supplicant-BSD.txt">wpa-supplicant-BSD</a></li>
-        </ul>
+      <details id="software-licences">
+        <summary>Software licences &amp; downloads</summary>
+        <p>EV Revival Local · 17 November 2026 (2026-11-17)</p>
+        <p class="local-links">
+          <a href="ev-revival-local/downloads/LICENSE">Application licence</a>
+          <a href="ev-revival-local/downloads/THIRD-PARTY-NOTICES.md">Third-party licences and credits</a>
+          <a download href="ev-revival-local/downloads/EV-Revival-Local-2026-11-17-compliance.zip">Download compliance package (ZIP)</a>
+          <a href="ev-revival-local/downloads/SHA256SUMS.txt">SHA-256 checksums</a>
+        </p>
+        <p>The ZIP includes LGPL library source, application object files and instructions for relinking on Linux. You can use the installer without downloading it.</p>
+        <details>
+          <summary>Individual licence texts</summary>
+          <ul>
+            <li><a href="ev-revival-local/downloads/licenses/Arduino-ESP32-LICENSE.md">Arduino-ESP32</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/arduinoWebSockets-LGPL-2.1.txt">arduinoWebSockets</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/ArduinoJson.txt">ArduinoJson</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/TFT_eSPI.txt">TFT_eSPI and Adafruit</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/XPT2046_Touchscreen.txt">XPT2046 Touchscreen</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/libb64.txt">libb64</a></li>
+            <li><a href="ev-revival-local/vendor/ESP-WEB-TOOLS-LICENSE">ESP Web Tools</a></li>
+            <li><a href="ev-revival-local/vendor/THIRD-PARTY-LICENSES.txt">Installer dependencies</a></li>
+          </ul>
+          <p><a href="ev-revival-local/downloads/licenses/esp32-sdk/INDEX.md">ESP32 SDK notices and upstream references</a></p>
+          <ul>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/CC0-1.0.txt">CC0-1.0</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/ESP-IDF-Apache-2.0.txt">ESP-IDF-Apache-2.0</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/FreeBSD-net80211-notice.txt">FreeBSD-net80211-notice</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/FreeRTOS-MIT.txt">FreeRTOS-MIT</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/GCC-COPYING.RUNTIME.txt">GCC-COPYING.RUNTIME</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/GCC-COPYING3.txt">GCC-COPYING3</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/IDF-Newlib-COPYING.txt">IDF-Newlib-COPYING</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/LittleFS-BSD.txt">LittleFS-BSD</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Mbed-TLS-LICENSE.txt">Mbed-TLS-LICENSE</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/TLSF-BSD.txt">TLSF-BSD</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Toolchain-Newlib-COPYING.txt">Toolchain-Newlib-COPYING</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Xtensa-Cadence-MIT.txt">Xtensa-Cadence-MIT</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/Xtensa-Tensilica-MIT.txt">Xtensa-Tensilica-MIT</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/bluetooth-controller-Apache-2.0.txt">bluetooth-controller-Apache-2.0</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/cJSON-MIT.txt">cJSON-MIT</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/coex-Apache-2.0.txt">coex-Apache-2.0</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/esp-diagnostics-LICENSE.txt">esp-diagnostics-LICENSE</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/esp-littlefs-LICENSE.txt">esp-littlefs-LICENSE</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/fast-PBKDF2-notice.txt">fast-PBKDF2-notice</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/lwIP-BSD.txt">lwIP-BSD</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/lwIP-port-attribution.txt">lwIP-port-attribution</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/micro-ecc-BSD.txt">micro-ecc-BSD</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/network-provisioning-LICENSE.txt">network-provisioning-LICENSE</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/phy-Apache-2.0.txt">phy-Apache-2.0</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/protobuf-c-BSD.txt">protobuf-c-BSD</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/tinycrypt-BSD.txt">tinycrypt-BSD</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/wifi-Apache-2.0.txt">wifi-Apache-2.0</a></li>
+            <li><a href="ev-revival-local/downloads/licenses/esp32-sdk/wpa-supplicant-BSD.txt">wpa-supplicant-BSD</a></li>
+          </ul>
+        </details>
       </details>
     </div>
   </section>
@@ -154,5 +166,6 @@
   <small>EV Revival Local · Created by JWorldCreations. Browser installation powered by <a class="text-link" href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</small>
 </div></footer>
 <button class="back-to-top" data-back-top aria-label="Back to top">↑</button>
+  <script src="ev-revival-local/licences.js"></script>
 </body>
 </html>
