@@ -42,3 +42,18 @@ except Exception as error:
     raise
 if failures:
     raise SystemExit(1)
+
+# Upstream citations are supplementary. The licence copies above are local.
+index = (root/'downloads/licenses/esp32-sdk/INDEX.md').read_text()
+urls = set(re.findall(r'\]\((https://[^)]+)\)', index))
+def citation(url):
+    try:
+        with urlopen(url, timeout=20) as response:
+            if response.status == 200 and response.read(1):
+                return True
+    except OSError as error:
+        print(f'::warning::{url} {error}')
+    return False
+
+with concurrent.futures.ThreadPoolExecutor(4) as pool:
+    print(f'::notice::{sum(pool.map(citation, urls))} of {len(urls)} upstream citations available')
