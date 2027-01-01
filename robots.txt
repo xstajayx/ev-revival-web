@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-
+# Retired pages remain crawlable so their noindex notices can be processed.
 Sitemap: https://ev.jworldcreations.com/sitemap.xml

@@ -23,7 +23,7 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
     cpSync(join(root, entry.name), join(output, entry.name));
   }
 }
-for (const directory of ['assets', 'data', 'ev-revival-local']) cpSync(join(root, directory), join(output, directory), { recursive: true });
+for (const directory of ['assets', 'ev-revival-local']) cpSync(join(root, directory), join(output, directory), { recursive: true });
 const disclosure = approved
   ? `<p>${escape(name)}, trading as JWorldCreations</p><address>${address.map(escape).join("<br>")}<br>United Kingdom</address>`
   : "";

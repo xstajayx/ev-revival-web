@@ -1,49 +1,20 @@
-const CACHE_PREFIX = 'ev-revival-v';
-const CACHE_NAME = CACHE_PREFIX + '2';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './style.css',
-  './script.js',
-  './manifest.webmanifest',
-  './offline.html'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+// Retirement worker: remove only this site's legacy caches. Never cache or
+// intercept the protected ESP32 installer, firmware or compliance downloads.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => /^ev-revival-v\d+$/.test(key)).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((k) => caches.delete(k))))
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.search ||
-      url.pathname.includes('/ev-revival-local/') ||
-      url.pathname.endsWith('/ev-revival-local.html')) return;
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response.ok && !response.redirected && response.type === 'basic') {
-          const clone = response.clone();
-          event.waitUntil(caches.open(CACHE_NAME)
-            .then((cache) => cache.put(event.request, clone))
-            .catch(() => {}));
-        }
-        return response;
-      })
-      .catch(async () => {
-        const cache = await caches.open(CACHE_NAME);
-        const cached = await cache.match(event.request);
-        if (cached) return cached;
-        if (event.request.mode === 'navigate') return (await cache.match('./offline.html')) || Response.error();
-        return Response.error();
-      })
-  );
+  if (event.request.method !== 'GET' || event.request.mode !== 'navigate' ||
+      url.origin !== self.location.origin || url.pathname.endsWith('/ev-revival-local.html') ||
+      url.pathname.includes('/ev-revival-local/')) return;
+  event.respondWith(fetch(event.request).catch(() => new Response(
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EV Revival Cloud has closed</title><main><h1>EV Revival Cloud has closed</h1><p>Reconnect to open the separate <a href="/ev-revival-local.html">EV Revival Local ESP32 project and installer</a>.</p><p><a href="https://jworldcreations.com/">JWorld Creations</a></p></main></html>',
+    {status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}
+  )));
 });

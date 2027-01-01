@@ -1,0 +1,65 @@
+{
+  "hub_local_links": 89,
+  "ev_local_links": 367,
+  "widths": [
+    {
+      "width": 360,
+      "layout": "passed",
+      "installer_gates": "passed",
+      "navigation": "passed",
+      "page_errors": 0,
+      "unexpected_external_requests": 0
+    },
+    {
+      "width": 768,
+      "layout": "passed",
+      "installer_gates": "passed",
+      "navigation": "passed",
+      "page_errors": 0,
+      "unexpected_external_requests": 0
+    },
+    {
+      "width": 1440,
+      "layout": "passed",
+      "installer_gates": "passed",
+      "navigation": "passed",
+      "page_errors": 0,
+      "unexpected_external_requests": 0
+    }
+  ],
+  "physical_hardware_tested": false,
+  "external_links_visited_by_browser": false,
+  "protected_http_downloads_checked": 59,
+  "verified_binary_bytes": 1702160,
+  "incompatible_hardware_and_truncated_binary_rejected": true,
+  "actual_worker_upgrade_and_offline_cloud_cache_retirement": "passed",
+  "verified_on": "2027-01-01",
+  "source_protected_files_unchanged": 79,
+  "published_protected_files_unchanged": 59,
+  "firmware_guard_tests_passed": 16,
+  "service_worker_tests_passed": 4,
+  "cloud_urls_retired": [
+    "app.html",
+    "billing.html",
+    "charger-online.html",
+    "error-help.html",
+    "faqs.html",
+    "features.html",
+    "innogy-charger-setup.html",
+    "login.html",
+    "ocpp.html",
+    "pricing.html",
+    "refunds.html",
+    "subscription-terms.html",
+    "vestel-alternative-app.html",
+    "vestel-charger-error-help.html",
+    "vestel-charger-help.html",
+    "vestel-charger-scheduling-guide.html",
+    "vestel-charger-wifi-setup.html",
+    "vestel-ev-charger-app.html"
+  ],
+  "public_url_checks": "Blocked by development network HTTP 403; not a finding of public-site failure",
+  "advertising_verification": "No baseline verification files changed; live endpoints unverified",
+  "production_modified": false,
+  "paid_services_added": false
+}
