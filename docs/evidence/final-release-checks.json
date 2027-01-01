@@ -1,0 +1,377 @@
+{
+  "checked_on": "2027-01-01",
+  "reviewed_site_commits": {
+    "jworldcreations": "26cae5a3e3fe7d06ccfea55308beb7e518b39a99",
+    "ev-revival-web": "08b68001defffb035f78c6b5f2744583671b9a83"
+  },
+  "preview_servers": {
+    "hub": {
+      "port": 3000,
+      "entry": "/_review/",
+      "local_and_environment_interface_verified": true
+    },
+    "ev": {
+      "port": 3001,
+      "entry": "/_review/",
+      "local_and_environment_interface_verified": true
+    },
+    "restart_on_wake": true,
+    "external_preview_urls": null,
+    "owner_action": "Expose ports through authenticated HTTP Previews; do not treat Cloud localhost as an owner-accessible link"
+  },
+  "existing_regression_evidence_reused": true,
+  "full_firmware_or_browser_suites_repeated": false,
+  "closures_and_archives": {
+    "preview_closure_checks": [
+      {
+        "path": "/app.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/billing.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/charger-online.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/error-help.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/faqs.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/features.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/innogy-charger-setup.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/login.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/ocpp.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/pricing.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/refunds.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/subscription-terms.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/vestel-alternative-app.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/vestel-charger-error-help.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/vestel-charger-help.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/vestel-charger-scheduling-guide.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/vestel-charger-wifi-setup.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      },
+      {
+        "path": "/vestel-ev-charger-app.html",
+        "preview_http_status": 200,
+        "closure_and_noindex": true,
+        "local_project_link": true
+      }
+    ],
+    "archives": [
+      {
+        "repository": "jworldcreations",
+        "archive_branch": "archive/pre-cloud-retirement-2027-01-01",
+        "archive_tip": "d0183bbcf43e21377dec332f640147853f0ad90e",
+        "baseline": "005caf170dde07acc6b8cce65fea576f3006e50f",
+        "all_original_html_pages_preserved": true,
+        "original_html_page_count": 8,
+        "entire_archive_tree_matches_baseline": true
+      },
+      {
+        "repository": "ev-revival-web",
+        "archive_branch": "archive/pre-cloud-retirement-2027-01-01",
+        "archive_tip": "df9cbd91ccc9192991f4a745a0f499057f4efa62",
+        "baseline": "3906467b4cf5ec54105902ab7e6f69863824ade0",
+        "all_original_html_pages_preserved": true,
+        "original_html_page_count": 29,
+        "entire_archive_tree_matches_baseline": true
+      }
+    ],
+    "production_url_closures_not_deployed": true
+  },
+  "hosting": [
+    {
+      "repository": "jworldcreations",
+      "pages": {
+        "status": "built",
+        "cname": "jworldcreations.com",
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/"
+        },
+        "https_enforced": false,
+        "https_certificate": {
+          "state": "approved",
+          "description": "The certificate has been approved.",
+          "domains": [
+            "jworldcreations.com",
+            "www.jworldcreations.com"
+          ],
+          "expires_at": "2027-03-07"
+        },
+        "protected_domain_state": null,
+        "pending_domain_unverified_at": null,
+        "public": true
+      },
+      "domain_health": {
+        "http_status": 403,
+        "not_verified": true
+      },
+      "latest_pages_deployment": [
+        {
+          "sha": "005caf170dde07acc6b8cce65fea576f3006e50f",
+          "ref": "main",
+          "environment": "github-pages",
+          "created_at": "2026-11-28T09:00:37Z"
+        }
+      ],
+      "disclosure_secrets": {
+        "http_status": 403,
+        "not_verified": true
+      },
+      "deployment_environment": {
+        "deployment_branch_policy": {
+          "protected_branches": false,
+          "custom_branch_policies": true
+        },
+        "protection_rules": [
+          {
+            "id": 52056338,
+            "node_id": "GA_kwDOR_0l6M4DGlES",
+            "type": "branch_policy"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "ev-revival-web",
+      "pages": {
+        "status": "built",
+        "cname": "ev.jworldcreations.com",
+        "build_type": "workflow",
+        "source": {
+          "branch": "main",
+          "path": "/"
+        },
+        "https_enforced": true,
+        "https_certificate": {
+          "state": "approved",
+          "description": "The certificate has been approved.",
+          "domains": [
+            "ev.jworldcreations.com"
+          ],
+          "expires_at": "2027-03-03"
+        },
+        "protected_domain_state": null,
+        "pending_domain_unverified_at": null,
+        "public": true
+      },
+      "domain_health": {
+        "http_status": 403,
+        "not_verified": true
+      },
+      "latest_pages_deployment": [
+        {
+          "sha": "3906467b4cf5ec54105902ab7e6f69863824ade0",
+          "ref": "main",
+          "environment": "github-pages",
+          "created_at": "2026-12-16T21:06:51Z"
+        }
+      ],
+      "disclosure_secrets": {
+        "http_status": 403,
+        "not_verified": true
+      },
+      "deployment_environment": {
+        "deployment_branch_policy": {
+          "protected_branches": false,
+          "custom_branch_policies": true
+        },
+        "protection_rules": [
+          {
+            "id": 51651535,
+            "node_id": "GA_kwDOR1PASM4DFCPP",
+            "type": "branch_policy"
+          }
+        ]
+      }
+    }
+  ],
+  "hosted_downloads": {
+    "custom_domain_checks": [
+      {
+        "url": "https://jworldcreations.com/",
+        "verified": false,
+        "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      },
+      {
+        "url": "http://jworldcreations.com/",
+        "verified": false,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://ev.jworldcreations.com/",
+        "verified": false,
+        "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      },
+      {
+        "url": "http://ev.jworldcreations.com/",
+        "verified": false,
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "github_hosted_downloads": [
+      {
+        "path": "ev-revival-local.html",
+        "status": 200,
+        "bytes": 15357,
+        "sha256": "ef0a161ed464f77337adc800308596c8134ec856d50f29496b9466c8f9faa0a3",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/manifest.json",
+        "status": 200,
+        "bytes": 377,
+        "sha256": "ed42d80961178612ee3be93a13fbad4a39c409f4f8804ec6f19eca92229a0205",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/install.js",
+        "status": 200,
+        "bytes": 4730,
+        "sha256": "db2730f0216b3c85e3c2ad227875eaed414243f1fe77c7b86ad33ee474f25c8a",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/integrity.mjs",
+        "status": 200,
+        "bytes": 3526,
+        "sha256": "ffbbfc2c44d52e4ba55b19a33c1e35f46b2a543c8bb4b2d307d1f2271465aa2b",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/vendor/esp-web-tools.js",
+        "status": 200,
+        "bytes": 464788,
+        "sha256": "11191a0df01df5b9519786766911428ca93ad7d7fcfa77328b9c9f30ab01f18f",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/firmware/EV-Revival-Local-ESP32-2432S028-2026-11-17-factory.bin",
+        "status": 200,
+        "bytes": 1702160,
+        "sha256": "68545af13435c7f508f4f82261f364eef27ba067e196d22b17a8b351196a06ec",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/downloads/EV-Revival-Local-2026-11-17-compliance.zip",
+        "status": 200,
+        "bytes": 20920500,
+        "sha256": "af976ce62d669e78d1454575a34bbf63d67a06a9ca0ad672525fe746ff31e064",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      },
+      {
+        "path": "ev-revival-local/downloads/SHA256SUMS.txt",
+        "status": 200,
+        "bytes": 230,
+        "sha256": "fbae61936a7ced7cf51ab3310cd2cf069bc7422c9ee661e9a09a772d049826f2",
+        "matches_frozen_source": true,
+        "origin": "raw.githubusercontent.com; not the custom-domain Pages endpoint"
+      }
+    ]
+  },
+  "source_advertising_audit": [
+    {
+      "repository": "jworldcreations",
+      "baseline_verification_marker_files": [],
+      "proposal_verification_marker_files": [],
+      "same_marker_file_set": true
+    },
+    {
+      "repository": "ev-revival-web",
+      "baseline_verification_marker_files": [],
+      "proposal_verification_marker_files": [],
+      "same_marker_file_set": true
+    }
+  ],
+  "protected_source_count": 79,
+  "protected_published_count": 59,
+  "physical_hardware_tested": false,
+  "canonical_installer_origin_required": true,
+  "production_changed": false,
+  "paid_services_added": false,
+  "recommendation": "NO-GO: owner preview review, external checks and release configuration/physical hardware assessment remain outstanding"
+}

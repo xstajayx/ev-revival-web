@@ -1,8 +1,8 @@
 {
-  "name": "EV Revival",
-  "short_name": "EV Revival",
-  "description": "Support and guidance for Vestel EV charger owners.",
-  "start_url": "./index.html",
+  "name": "EV Revival Local",
+  "short_name": "EV Revival Local",
+  "description": "EV Revival Local ESP32 project and browser installer.",
+  "start_url": "./ev-revival-local.html",
   "display": "standalone",
   "background_color": "#f6f8fb",
   "theme_color": "#0f6bff",

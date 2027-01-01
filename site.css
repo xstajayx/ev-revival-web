@@ -1,0 +1,18 @@
+@import url("style.css");
+/* Shell styling only: never changes the protected installer stylesheet. */
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#182f3b; background:#fbfcfa; }
+main.container { max-width:52rem; min-height:55vh; }
+main h1 { font-size:clamp(2rem,5vw,3.4rem); letter-spacing:-.035em; line-height:1.13; }
+main h2 { margin-top:1.8rem; }
+main p { max-width:68ch; }
+.lead { font-size:1.25rem; }
+.eyebrow { color:#327467; text-transform:uppercase; letter-spacing:.09em; font-size:.8rem; font-weight:700; }
+.notice { margin:2rem 0; padding:1.5rem; background:#edf2ef; border:1px solid #d6e0dc; border-radius:16px; }
+.btn { display:inline-flex; padding:.85rem 1.1rem; background:#245468; color:white; border-radius:10px; text-decoration:none; min-height:44px; }
+.btn:hover { color:white; background:#173e50; }
+a:focus-visible,button:focus-visible { outline:3px solid #a96620; outline-offset:4px; }
+.legal-links { padding-left:1.3rem; }
+.legal-links a, .footer-links a { display:inline-block; padding:.5rem 0; }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+main a:not(.btn) { text-decoration:underline; text-underline-offset:.2em; }
+.notice { color:inherit; }
