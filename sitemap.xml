@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ev.jworldcreations.com/ev-revival-local.html</loc></url>
-  <url><loc>https://ev.jworldcreations.com/about.html</loc></url>
-  <url><loc>https://ev.jworldcreations.com/support.html</loc></url>
-  <url><loc>https://ev.jworldcreations.com/help-legal.html</loc></url>
-  <url><loc>https://ev.jworldcreations.com/privacy.html</loc></url>
-  <url><loc>https://ev.jworldcreations.com/terms.html</loc></url>
-  <url><loc>https://ev.jworldcreations.com/cookies.html</loc></url>
+  <!-- Canonical Local project and legal pages only; retired Cloud notices and the homepage redirect are excluded. -->
+  <url>
+    <loc>https://ev.jworldcreations.com/ev-revival-local.html</loc>
+  </url>
+  <url>
+    <loc>https://ev.jworldcreations.com/support.html</loc>
+  </url>
+  <url>
+    <loc>https://ev.jworldcreations.com/about.html</loc>
+  </url>
+  <url>
+    <loc>https://ev.jworldcreations.com/help-legal.html</loc>
+  </url>
+  <url>
+    <loc>https://ev.jworldcreations.com/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://ev.jworldcreations.com/terms.html</loc>
+  </url>
+  <url>
+    <loc>https://ev.jworldcreations.com/cookies.html</loc>
+  </url>
 </urlset>
