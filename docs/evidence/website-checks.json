@@ -61,5 +61,6 @@
   "public_url_checks": "Blocked by development network HTTP 403; not a finding of public-site failure",
   "advertising_verification": "No baseline verification files changed; live endpoints unverified",
   "production_modified": false,
-  "paid_services_added": false
+  "paid_services_added": false,
+  "mobile_in_page_features_link_closes_drawer": true
 }

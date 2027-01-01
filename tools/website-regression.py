@@ -122,6 +122,7 @@ def run(args):
             page.locator('a[href="#software-licences"]').first.click();assert page.locator('#software-licences').get_attribute('open') is not None
             if width==360:
                 page.locator('[data-menu-open]').click();assert page.locator('[data-drawer]').get_attribute('aria-hidden')=='false';page.keyboard.press('Escape');assert page.locator('[data-drawer]').get_attribute('aria-hidden')=='true'
+                page.locator('[data-menu-open]').click();page.locator('.drawer-links').get_by_role('link',name='Features',exact=True).click();assert page.locator('[data-drawer]').get_attribute('aria-hidden')=='true';assert page.url.endswith('#features')
             page.screenshot(path=str(evidence/f'installer-{width}.png'),full_page=True)
             for name in ['pricing.html','login.html','billing.html','ocpp.html','subscription-terms.html','cloud-closed.html','support.html','privacy.html','terms.html']:
                 page.goto(ev.url+'/'+name)

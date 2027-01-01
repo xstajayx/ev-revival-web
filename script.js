@@ -54,6 +54,8 @@
   };
 
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  // In-page Local links must close the drawer as well as full navigations.
+  document.querySelectorAll('.drawer-links a').forEach(link => link.addEventListener('click', closeDrawer));
   if (drawer) {
     document.addEventListener('keydown', (event) => {
       if (!drawer.classList.contains('open')) return;
